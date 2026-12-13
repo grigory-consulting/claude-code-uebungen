@@ -3572,6 +3572,50 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" t
 ---?
 " data-separator-vertical="?
 --?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Ein Agent bewertet einen Agenten
+
+**LLM as a Judge**: Ein Modell bewertet die Arbeit eines anderen, so wie der `geld-reviewer`. **Bias**: eine systematische Verzerrung des Urteils, unabhängig von der Qualität.
+
+<div class="columns">
+
+<div class="column" style="width: 50%">
+
+**Bekannte Verzerrungen**
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Positions-Bias**: Von zwei Antworten gewinnt oft die erste; GPT-4 blieb nach dem Vertauschen nur in 65 % der Fälle beim selben Urteil 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Längen-Bias**: Eine nur durch Wiederholung verlängerte Antwort gewann bei Claude-v1 und GPT-3.5 in 91 % der Fälle 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Bevorzugung eigener Antworten**: Prüfer werten vertraute, oft selbst erzeugte Texte höher 
+
+</div>
+
+<div class="column fragment" style="width: 50%" data-fragment-index="4">
+
+**Was daraus folgt**
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->Prüfer mit anderem Auftrag und eigenem Kontext als der Autor 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->Befunde nur mit Fundstelle `Datei:Zeile`, damit Sie sie nachschlagen können 
+- &shy;<!-- .element: class="fragment" data-fragment-index="7" -->Messung statt Urteil: Die Mutationsprobe misst, ob die Tests einen Fehler fangen 
+
+</div>
+
+</div>
+
+<div class="quelle fragment" data-fragment-index="8">
+
+Quelle: Zheng et al., <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, 2023, Abschnitt 3.3; Wataoka et al., <a href="https://arxiv.org/abs/2410.21819" target="_blank" rel="noopener">Self-Preference Bias in LLM-as-a-Judge</a>, 2024
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
@@ -6295,13 +6339,15 @@ Prüfung: (Testbefehl), Review des Diffs
 - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Brown et al.: <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners</a>, 2020 
 - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Yao et al.: <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a>, 2022 
 - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Jimenez et al.: <a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>, 2023 
-- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->Yang et al.: <a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>, 2024 
-- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->Rombaut: <a href="https://arxiv.org/abs/2604.03515" target="_blank" rel="noopener">Inside the Scaffold: A Source-Code Taxonomy of Coding Agent Architectures</a>, 2026 
-- &shy;<!-- .element: class="fragment" data-fragment-index="7" -->Michael Feathers: Working Effectively with Legacy Code, Prentice Hall 2004 
-- &shy;<!-- .element: class="fragment" data-fragment-index="8" -->GitHub Blog: <a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/" target="_blank" rel="noopener">Introducing GitHub Copilot</a>, 2021 
-- &shy;<!-- .element: class="fragment" data-fragment-index="9" -->Wikipedia: <a href="https://en.wikipedia.org/wiki/ChatGPT" target="_blank" rel="noopener">ChatGPT</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="10" -->TechCrunch: <a href="https://techcrunch.com/2023/06/13/openai-intros-new-generative-text-features-while-reducing-pricing/" target="_blank" rel="noopener">OpenAI intros new generative text features while reducing pricing</a>, 2023 
-- &shy;<!-- .element: class="fragment" data-fragment-index="11" -->Anthropic: <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Model Context Protocol</a>, <a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener">Claude 3.7 Sonnet</a>, <a href="https://www.anthropic.com/news/claude-4" target="_blank" rel="noopener">Claude 4</a>
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->Zheng et al.: <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, 2023 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->Yang et al.: <a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>, 2024 
+- &shy;<!-- .element: class="fragment" data-fragment-index="7" -->Wataoka et al.: <a href="https://arxiv.org/abs/2410.21819" target="_blank" rel="noopener">Self-Preference Bias in LLM-as-a-Judge</a>, 2024 
+- &shy;<!-- .element: class="fragment" data-fragment-index="8" -->Rombaut: <a href="https://arxiv.org/abs/2604.03515" target="_blank" rel="noopener">Inside the Scaffold: A Source-Code Taxonomy of Coding Agent Architectures</a>, 2026 
+- &shy;<!-- .element: class="fragment" data-fragment-index="9" -->Michael Feathers: Working Effectively with Legacy Code, Prentice Hall 2004 
+- &shy;<!-- .element: class="fragment" data-fragment-index="10" -->GitHub Blog: <a href="https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/" target="_blank" rel="noopener">Introducing GitHub Copilot</a>, 2021 
+- &shy;<!-- .element: class="fragment" data-fragment-index="11" -->Wikipedia: <a href="https://en.wikipedia.org/wiki/ChatGPT" target="_blank" rel="noopener">ChatGPT</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="12" -->TechCrunch: <a href="https://techcrunch.com/2023/06/13/openai-intros-new-generative-text-features-while-reducing-pricing/" target="_blank" rel="noopener">OpenAI intros new generative text features while reducing pricing</a>, 2023 
+- &shy;<!-- .element: class="fragment" data-fragment-index="13" -->Anthropic: <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Model Context Protocol</a>, <a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener">Claude 3.7 Sonnet</a>, <a href="https://www.anthropic.com/news/claude-4" target="_blank" rel="noopener">Claude 4</a>
 </div></script></section><section data-separator="?
 ---?
 " data-separator-vertical="?
