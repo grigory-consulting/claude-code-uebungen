@@ -115,14 +115,48 @@
 
 <p class="eyebrow">Claude Code</p>
 
+## Vorkenntnisse
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Programmieren und Git**: Code und Tests lesen, Branches wechseln, Diffs prüfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Ihre Erfahrung**: Chat oder IDE-Assistent ausprobiert? Schon mit Claude Code oder Subagenten gearbeitet?
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Claude Code</p>
+
+## Was möchten Sie praktisch ausprobieren?
+
+Schreiben Sie ein konkretes Ziel in den Chat: „Nach dem Seminar möchte ich selbst …“
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Einen Auftrag formulieren**, den Claude im Projekt bearbeiten kann 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Einen Fehler mit einem Test belegen** und den Fix prüfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Einen Subagenten einrichten**, ihm eine Aufgabe geben und seinen Befund überprüfen
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Claude Code</p>
+
 ## Was Sie mitnehmen
 
 - &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Claude Code **Aufträge geben**, die prüfbar sind: Ziel, Randbedingungen, Akzeptanzkriterien, Plan vor Code 
 - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Projektwissen ablegen**, damit der Agent Framework und Teamstandards einhält: CLAUDE.md, Regeln, Settings 
 - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Bestehenden Code **modernisieren und testen**, ohne Verhalten zu verlieren und ohne dass Tests nur passend gemacht werden 
-- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Wiederkehrende Arbeit als **Skills, Slash Commands und Hooks** ablegen 
-- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Berechtigungen und Unternehmensrichtlinien** so setzen, dass der Agent nur tut, was er soll 
-- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->Den Weg **vom Ticket zum Pull Request** gehen und die Einführung im Team planen
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Aufgaben an **eigene Subagenten** delegieren und deren Befunde prüfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->Wiederkehrende Arbeit als **Skills, Slash Commands und Hooks** ablegen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Berechtigungen und Unternehmensrichtlinien** so setzen, dass der Agent nur tut, was er soll 
+- &shy;<!-- .element: class="fragment" data-fragment-index="7" -->Den Weg **vom Ticket zum Pull Request** gehen und die Einführung im Team planen
 </div></script></section><section data-separator="?
 ---?
 " data-separator-vertical="?
@@ -141,7 +175,7 @@
 - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Projektkontext**: CLAUDE.md, Standards, Team- und Projektkonfiguration 
 - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Aufträge und bestehende Codebasen**: Plan Mode, Analyse, Features 
 - &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Modernisierung und Dokumentation** 
-- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Tests und Qualitätssicherung** 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Tests, Qualitätssicherung und Subagenten** 
 - &shy;<!-- .element: class="fragment" data-fragment-index="7" -->**Git und Teamwork** 
 - &shy;<!-- .element: class="fragment" data-fragment-index="8" -->**Memory, Skills und Automatisierung** 
 - &shy;<!-- .element: class="fragment" data-fragment-index="9" -->**Sicherheit und Governance** 
@@ -455,21 +489,21 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/how-claude-co
 
 ## Die Agentenschleife als Pseudocode
 
-<pre><code class="nohighlight hljs" data-noescape><span class="hljs-keyword">FUNCTION</span> run_task(prompt)
-    context ← system_prompt + CLAUDE.md + prompt
+<pre><code class="nohighlight hljs" data-noescape><span class="hljs-keyword">FUNCTION</span> run&#95;task(prompt)
+    context ← system&#95;prompt + CLAUDE.md + prompt
     <span class="hljs-keyword">LOOP</span>
         <span class="hljs-keyword">IF</span> context almost full
             context ← summarize(context)
         response ← model(context, tools)
         context ← context + response
-        <span class="hljs-keyword">IF</span> response without tool_call
+        <span class="hljs-keyword">IF</span> response without tool&#95;call
             <span class="hljs-keyword">RETURN</span> response
-        <span class="hljs-keyword">FOR EACH</span> tool_call <span class="hljs-keyword">IN</span> response
-            <span class="hljs-keyword">IF</span> tool_call allowed (hooks, rules, permission mode)
-                context ← context + result(tool_call)
+        <span class="hljs-keyword">FOR EACH</span> tool&#95;call <span class="hljs-keyword">IN</span> response
+            <span class="hljs-keyword">IF</span> tool&#95;call allowed (hooks, rules, permission mode)
+                context ← context + result(tool&#95;call)
             <span class="hljs-keyword">ELSE</span>
-                context ← context + denial(tool_call)
-        context ← context + queued_user_messages</code></pre>
+                context ← context + denial(tool&#95;call)
+        context ← context + queued&#95;user&#95;messages</code></pre>
 
 - &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Für Kontext sammeln, handeln und prüfen gibt es keine eigenen Programmzweige: Das Modell wählt nach jeder Antwort den nächsten Schritt 
 - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Die Schleife endet, sobald eine Antwort keinen Werkzeugaufruf mehr enthält 
@@ -1542,7 +1576,7 @@ Datei `.claude/rules/tests.md`, gilt nur für Testcode:
 
 <pre><code class="language-markdown">&#45;--
 paths:
-  - "**/src/test/java/**/*.java"
+  - "&#42;&#42;/src/test/java/&#42;&#42;/&#42;.java"
 &#45;--
 
 # Tests
@@ -2661,6 +2695,14 @@ Diffs nachvollziehen, einen Subagenten als zweiten Blick einsetzen, vor Commit u
 
 </div>
 
+<div class="card fragment" data-fragment-index="5">
+
+<span class="card-title">Subagenten</span>
+
+Eine Aufgabe zerlegen, Rollen als Agentendateien definieren, delegieren, Berichte zusammenführen und prüfen
+
+</div>
+
 </div>
 </div>
 
@@ -2969,6 +3011,635 @@ Lassen Sie Claude die Liste abarbeiten und je Punkt den Beleg zeigen: Testausgab
 ---?
 " data-separator-vertical="?
 --?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Hauptsitzung oder Subagent
+
+| Hauptsitzung | Subagent |
+|---|---|
+| häufiges Hin und Her, schrittweise Verfeinerung | Nebenaufgabe mit viel Ausgabe, die Sie nicht im Gespräch brauchen |
+| Planung, Umsetzung und Test teilen viel Kontext | Arbeit ist in sich abgeschlossen und endet in einer Zusammenfassung |
+| kleine, gezielte Änderung | eigene Werkzeuge oder Rechte sollen gelten |
+| Antwortzeit zählt | ein frischer Blick ohne den Verlauf ist erwünscht |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Ein Subagent arbeitet in **eigenem Kontextfenster** und gibt nur seinen Bericht zurück 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Er verbraucht **dasselbe Kontingent** wie die Hauptsitzung 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Er sieht **nicht** Ihren Gesprächsverlauf, nur den Auftrag, den Claude ihm schreibt 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Der Auftrag
+
+```markdown
+Anteilige Abrechnung im ersten und letzten Vertragsmonat.
+Beginnt ein Vertrag nicht am Monatsersten oder endet er nicht am Monatsletzten,
+wird der Monatsbeitrag nur für die Vertragstage berechnet:
+Monatsbeitrag mal Vertragstage geteilt durch die Kalendertage des Monats,
+kaufmännisch auf den Cent gerundet. Beginn- und Endtag zählen mit.
+Steuer und Rabatt wie bisher auf den anteiligen Betrag. Volle Monate bleiben unverändert.
+Beispiel: Tarif Basis (20,00 EUR), Beginn 16.09.2026, also 15 von 30 Tagen, netto 10,00 EUR.
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Heute berechnet `InvoiceCalculator` immer den vollen Monatsbeitrag 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Betroffen sind Berechnung, Tests und alles, was eine Rechnung weiterverarbeitet 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Offen lässt der Auftrag: Beginn und Ende im selben Monat, Tarifwechsel, Ausweis der Tage
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Rollen aus dem Auftrag ableiten
+
+<div class="card-grid">
+
+<div class="card fragment" data-fragment-index="1">
+
+<span class="card-title">Analyse</span>
+
+Wer verarbeitet eine Rechnung weiter? Nur lesen, Fundstellen mit Datei und Zeile
+
+</div>
+
+<div class="card fragment" data-fragment-index="2">
+
+<span class="card-title">Tests aus Kriterien</span>
+
+Erwartete Werte aus dem Auftrag, nicht aus dem neuen Code. Schreibt nur unter `src/test`
+
+</div>
+
+<div class="card fragment" data-fragment-index="3">
+
+<span class="card-title">Testlauf</span>
+
+Maven-Ausgabe auswerten, nur Anzahl, Fehler und Ursache zurückgeben
+
+</div>
+
+<div class="card fragment" data-fragment-index="4">
+
+<span class="card-title">Review</span>
+
+Diff gegen Teamstandards und Grenztage prüfen, ohne den Verlauf, in dem der Code entstand
+
+</div>
+
+</div>
+
+<div class="fragment" data-fragment-index="5">
+
+**Bleibt in der Hauptsitzung**: Akzeptanzkriterien, Umsetzung, jede Entscheidung, die Sie treffen müssen
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller densest drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität · .claude/agents/code-analyst.md</p>
+
+## Aufbau einer Agentendatei
+
+<pre><code class="language-markdown">&#45;--
+name: code-analyst
+description: Untersucht einen abgegrenzten Bereich der Codebasis und meldet
+  Fundstellen mit Datei und Zeile. Ändert nichts. Vor Änderungen zur Analyse
+  einsetzen.
+tools: Read, Grep, Glob
+model: haiku
+color: blue
+&#45;--
+Untersuche genau den Bereich, den der Auftrag nennt. Ändere keine Dateien.
+
+Bericht, höchstens 25 Zeilen, in drei Abschnitten:
+
+1. Fundstellen: je Zeile `Datei:Zeile` und ein Satz, was dort passiert
+2. Betroffen: was die geplante Änderung an diesen Stellen berühren würde
+3. Offene Fragen: was der Code nicht beantwortet und die Fachseite klären muss
+
+Melde nur, was du im Code gelesen hast. Kennzeichne Vermutungen mit "Vermutung:".</code></pre>
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Frontmatter**: Pflicht sind nur `name` und `description` 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Text darunter**: der Systemprompt des Subagenten, er ersetzt den von Claude Code 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Berichtsformat** im Systemprompt: Berichte werden vergleichbar 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Felder im Frontmatter
+
+| Feld | Wirkung | Im Beispiel |
+|---|---|---|
+| `description` | wann Claude delegiert | jede Datei |
+| `tools` / `disallowedTools` | Werkzeuge erlauben oder entziehen, ohne Angabe alle | `Read, Grep, Glob` |
+| `model` | `haiku`, `sonnet`, `opus`, volle ID oder `inherit` | `haiku` für Lesen und Testlauf |
+| `permissionMode` | eigener Berechtigungsmodus, etwa `plan` | nicht gesetzt |
+| `maxTurns` | Obergrenze der Schritte, danach Teilergebnis | nicht gesetzt |
+| `isolation: worktree` | eigener Git-Worktree als Arbeitskopie | Folie „Eigene Arbeitskopie“ |
+| `memory` | eigenes dauerhaftes Gedächtnis je Agent | nicht gesetzt |
+| `skills` | Skills beim Start vollständig vorladen | nicht gesetzt |
+| `omitClaudeMd` | ohne CLAUDE.md starten | nicht gesetzt |
+| `color` | Farbe in Panel und Verlauf | je Rolle eine |
+
+<div class="quelle fragment" data-fragment-index="1">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller densest drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität · .claude/agents/test-autor.md</p>
+
+## Tests ohne Kenntnis der Umsetzung
+
+<pre><code class="language-markdown">&#45;--
+name: test-autor
+description: Schreibt JUnit-5-Tests aus Akzeptanzkriterien, ohne die neue
+  Implementierung abzuwarten. Ändert nur Dateien unter src/test.
+tools: Read, Grep, Glob, Write, Edit
+model: sonnet
+color: green
+&#45;--
+Schreibe Tests nur aus den Akzeptanzkriterien im Auftrag.
+
+- Lies vorhandene Tests und `TestData` für Stil, Testdaten und Namensregeln.
+- Lies die Klasse unter Test nur für Signaturen, nicht für die Logik.
+- Ändere nur Dateien unter `src/test`. Führe keine Tests aus.
+- Erwartete Werte rechnest du selbst aus den Kriterien aus, nicht aus dem Code.
+
+Bericht: je neuer Testmethode der Name, die erwarteten Werte
+und die Berechnung dazu in einer Zeile.</code></pre>
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Kein `Bash`**: Der Test-Autor kann keine Tests starten und keine Befehle absetzen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Pfadgrenze `src/test`** steht nur im Systemprompt; `tools` kennt keine Pfade 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Hart erzwingen ließe sie sich mit einem `PreToolUse`-Hook im Frontmatter
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller densest drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität · .claude/agents/geld-reviewer.md</p>
+
+## Testlauf und Review
+
+<pre><code class="language-markdown">&#45;--
+name: geld-reviewer
+description: Prüft die offenen Änderungen gegen die Teamstandards, besonders Geld,
+  Rundung und Grenztage. Ändert nichts. Nach Änderungen am Fachcode einsetzen.
+tools: Read, Grep, Glob, Bash
+model: sonnet
+color: orange
+&#45;--
+Prüfe die offenen Änderungen im Repository. Ändere keine Dateien.
+
+1. Lies den Diff mit `git diff` und `git status`.
+   Andere Befehle führst du nicht aus.
+2. Prüfe jede geänderte Zeile gegen `docs/team-standards.md` und `CLAUDE.md`,
+   besonders: Geld nur als `Money`, Runden nur über `Rounding`, keine Konstanten
+   für Steuersatz oder Fristen, Grenztage (Monatserster, Monatsletzter, Februar).
+3. Rechne mindestens ein Akzeptanzkriterium selbst nach und zeige die Berechnung.
+
+Bericht: je Befund eine Zeile `[Fehler]`, `[Prüfen]` oder `[Hinweis]`,
+dann `Datei:Zeile`, die verletzte Regel und ein Satz Begründung.
+Gibt es nichts zu melden, schreibe "Keine Befunde".</code></pre>
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**`testlauf`**: `tools: Bash, PowerShell, Read, Grep, Glob`, `model: haiku`, meldet nur Anzahl, Fehler und Ursache 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**`geld-reviewer`** braucht `Bash` für `git diff`; die Grenze auf lesende Befehle steht im Prompt 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Ohne `Agent`** in `tools` kann keiner der beiden eigene Subagenten starten
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Ablage und Vorrang
+
+| Ort | Gilt für | Vorrang |
+|---|---|---|
+| Managed Settings | ganze Organisation | 1 (höchster) |
+| `--agents` beim Start (JSON) | diese Sitzung | 2 |
+| `.claude/agents/` im Repository | dieses Projekt, mit dem Team geteilt | 3 |
+| `%USERPROFILE%\.claude\agents\` | alle Ihre Projekte | 4 |
+| `agents/` eines Plugins | wo das Plugin aktiv ist | 5 |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Bei **gleichem Namen** gewinnt der höhere Vorrang 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Projekt-Agenten committen**, dann hat das ganze Team dieselben Rollen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Unterordner sind erlaubt, die Identität kommt nur aus `name` 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Was ein Subagent mitbekommt
+
+| Bekommt er | Bekommt er nicht |
+|---|---|
+| eigenen Systemprompt aus der Datei | Systemprompt von Claude Code |
+| den Auftrag, den Claude für ihn schreibt | Ihren Gesprächsverlauf |
+| alle CLAUDE.md-Ebenen, außer bei Explore, Plan und `omitClaudeMd` | gelesene Dateien und Skills der Hauptsitzung |
+| Git-Status als **Momentaufnahme beim Start** | Auto Memory der Hauptsitzung |
+| vorgeladene Skills aus `skills` | Ihren Ausgabestil |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Alles, was der Subagent wissen muss, steht im **Auftrag**: Kriterien, Grenzen, Berichtsformat 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Der Git-Status ist **nicht live**: Was die Hauptsitzung danach ändert, kennt er nicht 
+
+<div class="quelle fragment" data-fragment-index="3">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Zerlegen im Plan Mode
+
+```markdown
+Auftrag der Fachseite: Anteilige Abrechnung im ersten und letzten Vertragsmonat.
+(Text wie auf der Folie „Der Auftrag“)
+Zerlege den Auftrag in Teilaufgaben. Gib je Teilaufgabe an, ob sie die Hauptsitzung
+oder einer der Subagenten in .claude/agents übernimmt, und warum.
+Welche Teilaufgaben können parallel laufen? Noch nichts delegieren, noch nichts ändern.
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Plan Mode**: Claude liest und plant, ändert nichts 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Agenten nennen**: Claude kennt die Subagenten über ihre `description` und wählt danach 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Begründung verlangen**: Sie sehen, ob die Zuordnung zur Aufgabe passt 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Parallelität erfragen**: Claude ordnet die Teilaufgaben in Wellen
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Ergebnis der Zerlegung
+
+| Teilaufgabe | Wer | Warum |
+|---|---|---|
+| offene Fachfragen klären | Hauptsitzung mit Ihnen | Entscheidung, kein Code |
+| Akzeptanzkriterien mit festen Zahlen | Hauptsitzung | Tests und Code brauchen dieselbe Vorgabe |
+| Verbraucher von `Invoice` prüfen | `code-analyst` | reine Lesearbeit, hält Dateiauszüge aus dem Kontext |
+| Tests schreiben | `test-autor` | Tests aus Kriterien, ohne die Umsetzung zu kennen |
+| Umsetzung in `InvoiceCalculator` | Hauptsitzung | klein, Geld und Rundung, Briefing wäre teurer |
+| Tests ausführen | `testlauf` | nur das Ergebnis zählt |
+| Review gegen Teamstandards | `geld-reviewer` | frischer Blick auf den Diff |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Welle 1**: Kriterien, allein, weil alles daran hängt 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Welle 2**: Analyse, Tests und Umsetzung parallel, getrennte Dateibereiche 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Welle 3**: Testlauf und Review parallel, beide nur lesend
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Wege zum Subagenten
+
+| Weg | So geht es | Wann |
+|---|---|---|
+| automatisch | Claude wählt anhand der `description` | Normalfall |
+| beim Namen | „Lass den `geld-reviewer` den Diff prüfen“ | Sie wollen eine bestimmte Rolle |
+| `@`-Erwähnung | `@agent-geld-reviewer` oder `@` und Auswahl | dieser Agent soll sicher laufen |
+| ganze Sitzung | `claude --agent geld-reviewer` | die Sitzung soll die Rolle sein |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Bei `@` schreibt Claude den Auftrag trotzdem selbst, aus Ihrer Nachricht 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->„Use proactively“ in der `description` macht automatische Delegation wahrscheinlicher 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Mit `--agent` ersetzt der Systemprompt der Datei den von Claude Code 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Subagenten im Hintergrund
+
+```text
+⏺ testlauf(Maven-Tests ausführen)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+⏺ geld-reviewer(Geld-Review der offenen Änderungen)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+  ⏺ main
+  ◯ testlauf       Maven-Tests ausführen                    4s · ↓ 7.7k tokens
+  ◯ geld-reviewer  Geld-Review der offenen Änderungen       4s · ↓ 8.1k tokens
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Hintergrund ist Standard**: In Welle 2 liefen Analyst und Test-Autor, während die Hauptsitzung selbst änderte 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Panel unter der Eingabe**: je Agent eine Zeile mit Laufzeit und Tokens; Pfeil nach unten und Enter öffnet den Verlauf 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Rückfragen** eines Hintergrund-Agenten erscheinen in der Hauptsitzung mit seinem Namen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Ergebnis** kommt als Benachrichtigung; vorher weiß Claude nichts darüber 
+
+<div class="quelle fragment" data-fragment-index="5">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Was die Delegation kostet
+
+| Subagent | Modell | Tokens | Werkzeugaufrufe | Dauer |
+|---|---|---|---|---|
+| `test-autor` | Sonnet | 19 983 | 6 | 36 s |
+| `code-analyst` | Haiku | 39 266 | 19 | 42 s |
+| `testlauf` | Haiku | 13 531 | 2 | 10 s |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Jeder Subagent zählt auf **dasselbe Kontingent** wie die Hauptsitzung 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Zurück in die Hauptsitzung kommt nur der **Bericht**, nicht die gelesenen Dateien 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Billige Rollen auf **Haiku**, Fachlogik auf **Sonnet**
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Berichte gegenlesen
+
+<div class="card-grid">
+
+<div class="card fragment" data-fragment-index="1">
+
+<span class="card-title">test-autor</span>
+
+10 Tests, je mit Werten und Berechnung. Die Hauptsitzung rechnet den Comfort-Fall nach: 19,95 netto, 3,79 Steuer, 3,56 Rabatt, 20,18 brutto
+
+</div>
+
+<div class="card fragment" data-fragment-index="2">
+
+<span class="card-title">code-analyst</span>
+
+Kein Verbraucher setzt voraus, dass netto gleich Tarifbeitrag ist. Stimmt. Dazu eine Behauptung, die nicht stimmt
+
+</div>
+
+<div class="card fragment" data-fragment-index="3">
+
+<span class="card-title">testlauf</span>
+
+86 Tests, 0 Fehler. Die Hauptsitzung vermerkt: Dass die neuen Tests gegen den alten Code rot waren, ist nicht gezeigt
+
+</div>
+
+<div class="card fragment" data-fragment-index="4">
+
+<span class="card-title">geld-reviewer</span>
+
+Kein Verstoß, zwei Prüfpunkte, vier Testlücken. Die Hauptsitzung prüft beide Punkte am Code und ergänzt die vier Tests
+
+</div>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Ein Bericht ist kein Beleg
+
+```markdown
+Vorab, wichtig: Die anteilige Berechnung im ersten und letzten Vertragsmonat
+existiert bereits im HEAD (Git-Status clean). Falls die geplante Änderung
+genau das meint, ist sie schon da.
+```
+
+```bash
+git status --short
+git show HEAD:billing/src/main/java/de/exercise/billing/InvoiceCalculator.java | rg -c proratedFee
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Gegenprobe**: zwei Dateien geändert, im HEAD kein `proratedFee` 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Ursache**: Git-Status als Momentaufnahme beim Start, sauber; danach las der Analyst die Datei, die die Hauptsitzung gerade geändert hatte 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Abhilfe**: Analyse vor der Umsetzung oder in eigener Arbeitskopie
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Eigene Arbeitskopie für Subagenten
+
+<pre><code class="language-markdown">&#45;--
+name: code-analyst
+description: Untersucht einen abgegrenzten Bereich ...
+tools: Read, Grep, Glob
+model: haiku
+isolation: worktree
+&#45;--</code></pre>
+
+```json
+{
+  "worktree": {
+    "baseRef": "head"
+  }
+}
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**`isolation: worktree`**: Der Subagent arbeitet in einem temporären Git-Worktree 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Basis ist der Standard-Branch**, nicht Ihr aktueller Stand; `"baseRef": "head"` nimmt Ihr `HEAD` 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Auch mit `head`: **nur Committetes** ist im Worktree, offene Änderungen nicht 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Ohne Änderungen räumt Claude Code den Worktree selbst weg 
+
+<div class="quelle fragment" data-fragment-index="5">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>, <a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">Run parallel sessions with worktrees</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Selbst nachprüfen
+
+```java
+return fee.times(BigDecimal.valueOf(contractDays), Rounding.HALF_UP)
+        .dividedBy(monthDays, Rounding.DOWN);   // Probe: HALF_UP durch DOWN ersetzt
+```
+
+```text
+Tests run: 22, Failures: 2  in de.exercise.billing.InvoiceCalculatorTest
+  contractStartingOnLastDayOfMonthIsBilledForOneDay
+  contractStartingAndEndingOnSameDayIsBilledForOneDay
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Mutationsprobe**: absichtlich falsch rechnen, dann muss mindestens ein Test rot werden 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Rote Tests vor der Umsetzung**: Bei parallel entstandenen Tests fehlt dieser Nachweis, also nachholen oder die Probe machen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Eine Berechnung selbst**: ein Kriterium von Hand, nicht vom Agenten
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Zusammenfassung Subagenten
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Zerlegen**: Kriterien und Umsetzung in der Hauptsitzung, abgeschlossene Nebenarbeit an Subagenten 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Definieren**: kurze `description`, knappe `tools`, passendes `model`, festes Berichtsformat 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Delegieren**: in Wellen, getrennte Dateibereiche, Analyse vor Umsetzung 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Zusammenführen**: Fundstellen nachschlagen, Zahlen nachrechnen, Behauptungen mit `git` und Tests prüfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Kosten**: Jeder Subagent zählt auf Ihr Kontingent, zurück kommt nur der Bericht
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VI · Tests und Qualität</p>
+
+## Ablauf mit Subagenten
+
+<div class="numbered">
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Kriterien** mit Beispielzahlen festlegen, bevor Claude zerlegt 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Definieren**: je Rolle eine Agentendatei mit `description`, `tools`, `model` und Berichtsformat 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Zerlegen** im Plan Mode: Hauptsitzung oder welcher Subagent, und warum; Plan im Dialog freigeben 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Delegieren** in Wellen, Analyse vor Umsetzung 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Prüfen**: Fundstellen nachschlagen, Zahlen nachrechnen, Behauptungen mit `git` und Tests belegen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Mutationsprobe**: absichtlich falsch rechnen, mindestens ein Test muss rot werden 
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller densest drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
@@ -3043,7 +3714,7 @@ Datei `.claude/rules/tests.md`, wird geladen, sobald Claude eine Testdatei liest
 
 <pre><code class="language-markdown">&#45;--
 paths:
-  - "**/src/test/**"
+  - "&#42;&#42;/src/test/&#42;&#42;"
 &#45;--
 # Tests
 - Ein roter Test beschreibt erwartetes Verhalten. Ändere den Produktionscode.
@@ -3078,7 +3749,8 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/memory" targe
 - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Ebenen**: Unit für Regeln, Integration für die Verdrahtung, Regression für jeden gemeldeten Fehler 
 - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Fehler**: Ursache vor Fix, gemeldete Fehler zuerst als roter Test 
 - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Review**: Diff selbst lesen, Subagent als zweiter Blick, Checkliste vor Commit und PR 
-- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Angepasste Tests**: Ein Bugfix, der eine Testerwartung ändert, braucht eine Begründung
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Subagenten**: Kriterien und Umsetzung in der Hauptsitzung, Rollen als Datei, Delegation in Wellen, jeden Bericht prüfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Angepasste Tests**: Ein Bugfix, der eine Testerwartung ändert, braucht eine Begründung
 </div>
 
 </script></section></section><section ><section data-separator="?
@@ -3569,7 +4241,7 @@ Einen Hook auf ein Ereignis setzen und seine Exit-Codes richtig nutzen
 
 <span class="card-title">Automatisierung</span>
 
-Subagenten, MCP und `claude -p` einordnen und die Grenzen automatisierter Entwicklung kennen
+Subagenten, Agent Teams, Workflows, MCP und `claude -p` einordnen und die Grenzen automatisierter Entwicklung kennen
 
 </div>
 
@@ -3685,10 +4357,10 @@ description: Schreibt die PR-Beschreibung für den aktuellen Branch gegen main.
 disable-model-invocation: true
 argument-hint: "[ticketnummer]"
 allowed-tools:
-  - Bash(git diff *)
-  - Bash(git log *)
-  - PowerShell(git diff *)
-  - PowerShell(git log *)
+  - Bash(git diff &#42;)
+  - Bash(git log &#42;)
+  - PowerShell(git diff &#42;)
+  - PowerShell(git log &#42;)
 &#45;--
 
 ## Commits des Branchs
@@ -3915,20 +4587,20 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/hooks" target
 
 <pre><code class="language-java">public class MoneyCheck {
 
-    private static final Pattern FILE_PATH =
-            Pattern.compile("\"file_path\"\\s*:\\s*\"((?:\\\\.|[&#94;\"\\\\])*)\"");
-    private static final Pattern FLOATING_POINT = Pattern.compile("\\b(double|float)\\b");
+    private static final Pattern FILE&#95;PATH =
+            Pattern.compile("&#92;"file&#95;path&#92;"&#92;&#92;s&#42;:&#92;&#92;s&#42;&#92;"((?:&#92;&#92;&#92;&#92;.|[&#94;&#92;"&#92;&#92;&#92;&#92;])&#42;)&#92;"");
+    private static final Pattern FLOATING&#95;POINT = Pattern.compile("&#92;&#92;b(double|float)&#92;&#92;b");
 
     public static void main(String[] args) throws IOException {
         PrintStream stderr = new PrintStream(
-                new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8);
-        String json = new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
-        Matcher match = FILE_PATH.matcher(json);
+                new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF&#95;8);
+        String json = new String(System.in.readAllBytes(), StandardCharsets.UTF&#95;8);
+        Matcher match = FILE&#95;PATH.matcher(json);
         if (!match.find()) {
             System.exit(0);
         }
-        String file = match.group(1).replace("\\\\", "\\");
-        String path = file.replace('\\', '/');
+        String file = match.group(1).replace("&#92;&#92;&#92;&#92;", "&#92;&#92;");
+        String path = file.replace('&#92;&#92;', '/');
         boolean moneyModule = path.contains("/billing/") || path.contains("/core/");
         if (!path.endsWith(".java") || !moneyModule) {
             System.exit(0);
@@ -4066,6 +4738,404 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/sub-agents" t
 ---?
 " data-separator-vertical="?
 --?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Subagent, Skill oder Hook?
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Subagent**: Eine abgegrenzte Aufgabe in eigenem Kontext prüfen lassen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Skill**: Einen bewährten Ablauf als wiederverwendbare Anleitung hinterlegen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Hook**: Eine Prüfung bei einem festen Ereignis auslösen
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Subagenten und Agent Teams
+
+| | Subagenten | Agent Teams |
+|---|---|---|
+| Kontext | eigenes Fenster, Ergebnis geht an den Aufrufer | eigenes Fenster, voll unabhängig |
+| Kommunikation | Bericht an die Hauptsitzung | Teammates schreiben sich direkt |
+| Koordination | Hauptsitzung steuert alles | gemeinsame Aufgabenliste, Nachrichten |
+| Gut für | abgegrenzte Aufgaben, nur das Ergebnis zählt | Arbeit mit Diskussion und Widerspruch |
+| Tokens | weniger | deutlich mehr, jeder Teammate ist eine eigene Sitzung |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Einstieg laut Doku**: Recherche und Review, noch kein paralleles Programmieren 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Dateikonflikte vermeiden**: jedem Teammate eigene Dateien 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Teamgröße**: drei bis fünf Teammates für die meisten Aufgaben 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Orchestrate teams of Claude Code sessions</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Einschalten
+
+Datei `.claude/settings.local.json`:
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Experimentell** und standardmäßig aus; ohne die Variable bildet Claude kein Team 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Neu starten**: Das Team wird beim Start der Sitzung eingerichtet 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Nur interaktiv**: Mit `claude -p` entstehen keine Teammates 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Unter Windows** laufen die Teammates im Hauptterminal (In-Process), geteilte Fenster brauchen tmux oder iTerm2 
+
+<div class="quelle fragment" data-fragment-index="5">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Orchestrate teams of Claude Code sessions</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Team-Review mit Widerlegung
+
+```markdown
+Bilde ein Agent Team aus drei Teammates vom Typ geld-reviewer: berechnung (Berechnung
+und Rundung), grenztage (Testabdeckung der Grenztage) und standards (Teamstandards).
+Sie prüfen die offenen Änderungen zur anteiligen Abrechnung. Jeder schickt seine Befunde
+per SendMessage direkt an die beiden anderen, und die antworten direkt mit Bestätigung
+oder Widerlegung. Du leitest nichts weiter. Nutze für alle Teammates Haiku.
+Niemand ändert Dateien. Am Ende fasst du nur die Befunde zusammen,
+die niemand widerlegt hat, mit Datei:Zeile.
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Agententyp wiederverwenden**: Die Teammates übernehmen `tools`, `model` und Systemprompt aus `geld-reviewer` 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Namen vorgeben**, damit Sie die Teammates später ansprechen können 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Direkten Austausch verlangen**, sonst verteilt der Lead die Befunde selbst
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Ergebnis des Teams
+
+<div class="card-grid">
+
+<div class="card fragment" data-fragment-index="1">
+
+<span class="card-title">Widerlegt</span>
+
+„Ende vor Beginn im selben Monat ergibt negative Tage“: `Contract` wirft dann schon im Konstruktor. Zwei Teammates widerlegen, der Melder nimmt zurück
+
+</div>
+
+<div class="card fragment" data-fragment-index="2">
+
+<span class="card-title">Bestätigt</span>
+
+Testlücken: Halbcent-Fall (Premium, 7 von 28 Tagen, 1497,5 Cent), Jahreswechsel (7,74 und 6,45), Vertragsende am Monatsersten (0,67)
+
+</div>
+
+<div class="card fragment" data-fragment-index="3">
+
+<span class="card-title">Bestätigt</span>
+
+Der Testname `…RoundsHalfUp` prüft keinen Halbcent-Fall. `times` mit `HALF_UP` rundet bei ganzer Zahl nichts
+
+</div>
+
+<div class="card fragment" data-fragment-index="4">
+
+<span class="card-title">Unwiderlegt, aber falsch</span>
+
+„HALF_UP wird nirgends wirklich geprüft.“ Die Mutationsprobe aus Teil VI macht zwei Tests rot
+
+</div>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Team steuern und beenden
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Aufgabenliste** mit Ctrl+T; Aufgaben haben Status und Abhängigkeiten 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Rückfragen** der Teammates landen in der Lead-Sitzung, dort freigeben 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Auf das Team warten**: Fängt der Lead selbst an, „Warte, bis die Teammates fertig sind“ 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Beenden**: „Bitte alle drei Teammates herunterfahren“, jeder Teammate stimmt zu oder lehnt begründet ab 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Qualitätsregeln** über Hooks: `TeammateIdle`, `TaskCreated`, `TaskCompleted` mit Exit-Code 2 
+
+<div class="quelle fragment" data-fragment-index="6">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Orchestrate teams of Claude Code sessions</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Grenzen von Agent Teams
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Kein Fortsetzen**: `/resume` und `/rewind` holen In-Process-Teammates nicht zurück 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Aufgabenstatus hinkt** manchmal hinterher und blockiert abhängige Aufgaben 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Tokens**: Lead am Ende rund 79 000 Tokens Kontext, dazu jeder Teammate mit eigenem Kontext von mehreren Zehntausend 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Benannte Subagenten** werden zu Teammates, solange Teams eingeschaltet sind 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Rechte** der Teammates kommen vom Lead; einzeln setzen geht erst nach dem Start 
+
+<div class="quelle fragment" data-fragment-index="6">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Orchestrate teams of Claude Code sessions</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Wer hält den Plan
+
+| | Subagenten | Skills | Agent Teams | Workflows |
+|---|---|---|---|---|
+| Was es ist | ein Helfer, den Claude startet | Anweisungen, denen Claude folgt | Lead mit Teammate-Sitzungen | ein Skript, das die Laufzeit ausführt |
+| Wer entscheidet den nächsten Schritt | Claude, Zug um Zug | Claude, nach dem Prompt | der Lead, Zug um Zug | das Skript |
+| Wo Zwischenergebnisse liegen | Claudes Kontext | Claudes Kontext | gemeinsame Aufgabenliste | Variablen im Skript |
+| Was wiederholbar ist | die Agentendatei | die Anweisungen | die Teamdefinition | die Orchestrierung selbst |
+| Größenordnung | einige Aufgaben je Schritt | wie Subagenten | eine Handvoll Teammates | Dutzende bis Hunderte Agenten |
+
+<div class="quelle fragment" data-fragment-index="1">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Workflow anstoßen
+
+```markdown
+Nutze einen Workflow: Prüfe jede Klasse unter billing/src/main/java auf die Geldregeln
+aus docs/team-standards.md (Beträge nur als Money, Runden nur über Rounding, keine festen
+Steuersätze oder Fristen im Fachcode). Ein Agent je Datei, und jeder Befund wird von einem
+zweiten Agenten gegengeprüft. Nutze Haiku für alle Agenten. Ergebnis: eine Liste der
+bestätigten Befunde mit Datei:Zeile. Ändere keine Dateien.
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**„Nutze einen Workflow“** oder das Stichwort `ultracode` im Prompt 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Freigabe vor dem Start**: Phasen, Agentenaufträge, Eingabe `args`, dazu „View raw script“ 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Nur getippt**: Mit `claude -p`, aus Skripten oder PR-Kommentaren startet das Stichwort keinen Workflow 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Das Skript
+
+```javascript
+const results = await pipeline(
+  FILES,
+  f => agent(`Lies ${f} vollständig (nur lesen) und prüfe sie gegen diese Regeln:\n${RULES}`,
+    { model: 'haiku', phase: 'Prüfen', label: 'prüfen:' + name(f), schema: FINDINGS }),
+  (r, f) => parallel((r?.findings ?? []).map(fd => () =>
+    agent(`Gegenprüfung: Ist dieser Befund in ${f} echt? Im Zweifel confirmed=false.`,
+      { model: 'haiku', phase: 'Gegenprüfen', label: `prüfen:${name(f)}:${fd.line}`,
+        schema: VERDICT })
+      .then(v => ({ file: f, ...fd, verdict: v }))))
+)
+const all = results.filter(Boolean).flat().filter(Boolean)
+return { confirmed: all.filter(x => x.verdict?.confirmed),
+         rejected: all.filter(x => !x.verdict?.confirmed) }
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**`agent()`** startet einen Subagenten, **`pipeline()`** einen je Element, **`parallel()`** mehrere gleichzeitig 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**`schema`**: Der Agent antwortet als JSON in fester Form, das Skript rechnet damit weiter 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**`phase()`** und `label` gliedern die Fortschrittsansicht 
+
+<div class="quelle fragment" data-fragment-index="4">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Fortschritt und Ergebnis
+
+```text
+geldregeln-audit                                                     14/14 agents · 41s · done
+╭ Phases ─────────────┬ Prüfen · 12 agents ───────────────────────────────────────────────────╮
+│ ❯ ✔ Prüfen    12/12 │  ✔ prüfen:TariffCatalog.java     Haiku 5.5 · 38.1k tok            5s  │
+│   ✔ Gegenprüfen 2/2 │  ✔ prüfen:Tenant.java            Haiku 5.5 · 37.4k tok            5s  │
+│                     │  …                                                                    │
+│                     │  ✔ prüfen:InvoiceCalculator.java Haiku 5.5 · 38.4k tok            8s  │
+╰─────────────────────┴───────────────────────────────────────────────────────────────────────╯
+↑↓ select · esc back · s save
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Bestätigt**: `InvoiceCalculator.java:14` `DUE_DAY = 15`, ein fester Fälligkeitstag im Fachcode 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Verworfen**: `PaymentReminder.java:14` `HIGHEST_LEVEL = 3`, eine Mahnstufe ist weder Steuersatz noch Frist noch Gebühr 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Kosten**: 12 Prüfer mit Haiku, je rund 38 000 Tokens, zusammen rund 456 000, dazu die Gegenprüfer
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Speichern und wiederverwenden
+
+```text
+/workflows   →  Lauf wählen  →  s  →  Project scope · .claude/workflows/geldregeln-audit.js  →  Enter
+/reload-skills
+/geldregeln-audit für alle Klassen unter legacy/src/main/java
+```
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Projekt** (`.claude/workflows/`, mit dem Team geteilt) oder **persönlich** (`~/.claude/workflows/`) 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Eingabe über `args`**: Claude übergibt die Dateiliste, das Skript bleibt gleich 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Ergebnis im zweiten Lauf**: 7 Befunde im Altcode, alle in der Gegenprüfung verworfen 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Das **Prüfmuster steckt im Skript**: „Im Zweifel confirmed=false“ und der Geltungsbereich der Teamstandards 
+
+<div class="quelle fragment" data-fragment-index="5">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Workflows steuern
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Ausschalten** für sich: Dynamic workflows in `/config` oder `"disableWorkflows": true`; für alle: Managed Settings 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Rechte**: Die Agenten nutzen Ihre Erlaubnisregeln; Rückfragen pausieren den Lauf 
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Keine Eingabe mitten im Lauf**: Für eine Freigabe zwischen zwei Stufen je Stufe einen eigenen Workflow 
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Fortsetzen**: gestoppte Läufe in derselben Sitzung wieder anstoßen, fertige Agenten laufen nicht neu 
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Erst klein**: ein Verzeichnis statt des ganzen Repositorys, Kosten in `/workflows` ablesen 
+
+<div class="quelle fragment" data-fragment-index="6">
+
+Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a>
+
+</div>
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
+" data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller dense drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
+
+<p class="eyebrow">Teil VIII · Skills und Automatisierung</p>
+
+## Welche Form wofür
+
+| Situation | Form | Im Fall |
+|---|---|---|
+| eine abgegrenzte Nebenaufgabe, nur das Ergebnis zählt | Subagent | Testlauf, Analyse der Verbraucher |
+| eine Rolle, die immer gleich arbeiten soll | Subagent als Datei | `geld-reviewer`, `test-autor` |
+| Prüfer sollen sich widersprechen und widerlegen | Agent Team | drei Blickwinkel auf den Diff |
+| dieselbe Prüfung über viele Dateien, wiederholbar | Workflow | Geldregeln je Klasse, mit Gegenprüfung |
+| kleine Änderung, Geld und Rundung, viel Kontext nötig | Hauptsitzung | Umsetzung in `InvoiceCalculator` |
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Erst die Hauptsitzung**: Delegation lohnt sich ab dem Punkt, an dem das Briefing billiger ist als die Arbeit 
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Kosten steigen** mit der Zahl der Agenten, das Ergebnis nicht im gleichen Maß
+</div>
+
+</script></section><section data-separator="?
+---?
+" data-separator-vertical="?
+--?
 " data-separator-notes="note:" data-markdown><script type="text/template"><!-- .slide: class="smaller drop" template="" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: start; justify-content: center" absolute="true">
 
@@ -4189,8 +5259,9 @@ Quelle: Claude Code Docs, <a href="https://code.claude.com/docs/en/features-over
 - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Skills** als Slash Commands: Ablauf einmal ablegen, mit `/name` starten oder von Claude laden lassen 
 - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Hooks** laufen bei ihrem Ereignis; Exit-Code 2 meldet an Claude zurück oder blockiert 
 - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Subagenten, MCP, Plugins**: eigener Kontext, externe Systeme, Paket für mehrere Repositorys 
-- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**`claude -p`** bringt Skills und Prüfungen in Skripte und CI 
-- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**Im Team**: `.claude/skills/`, `.claude/agents/` und `.claude/settings.json` committen und wie Code reviewen
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Agent Teams und Workflows**: Teammates widerlegen einander, ein Skript hält den Plan; beides kostet deutlich mehr als ein Subagent 
+- &shy;<!-- .element: class="fragment" data-fragment-index="6" -->**`claude -p`** bringt Skills und Prüfungen in Skripte und CI 
+- &shy;<!-- .element: class="fragment" data-fragment-index="7" -->**Im Team**: `.claude/skills/`, `.claude/agents/` und `.claude/settings.json` committen und wie Code reviewen
 </div>
 
 </script></section></section><section ><section data-separator="?
@@ -5191,16 +6262,18 @@ Prüfung: (Testbefehl), Review des Diffs
 - &shy;<!-- .element: class="fragment" data-fragment-index="19" --><a href="https://code.claude.com/docs/en/sessions" target="_blank" rel="noopener">Manage sessions</a> 
 - &shy;<!-- .element: class="fragment" data-fragment-index="20" --><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory</a> 
 - &shy;<!-- .element: class="fragment" data-fragment-index="21" --><a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">Model configuration</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="22" --><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Permission modes</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="23" --><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Permissions</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="24" --><a href="https://code.claude.com/docs/en/plugins/overview" target="_blank" rel="noopener">Plugins</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="25" --><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Run Claude Code programmatically</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="26" --><a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">Run parallel sessions with worktrees</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="27" --><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">Sandboxing</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="28" --><a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener">Security</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="29" --><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Settings</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="30" --><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> 
-- &shy;<!-- .element: class="fragment" data-fragment-index="31" --><a href="https://code.claude.com/docs/en/vs-code" target="_blank" rel="noopener">VS Code</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="22" --><a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Orchestrate subagents at scale with dynamic workflows</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="23" --><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Orchestrate teams of Claude Code sessions</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="24" --><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Permission modes</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="25" --><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Permissions</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="26" --><a href="https://code.claude.com/docs/en/plugins/overview" target="_blank" rel="noopener">Plugins</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="27" --><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Run Claude Code programmatically</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="28" --><a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">Run parallel sessions with worktrees</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="29" --><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">Sandboxing</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="30" --><a href="https://code.claude.com/docs/en/security" target="_blank" rel="noopener">Security</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="31" --><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Settings</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="32" --><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> 
+- &shy;<!-- .element: class="fragment" data-fragment-index="33" --><a href="https://code.claude.com/docs/en/vs-code" target="_blank" rel="noopener">VS Code</a> 
 
 </div>
 
