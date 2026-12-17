@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "grep -E '\"file_path\" *: *\"[^\"]*\\.java\"' >/dev/null || exit 0; cd \"$CLAUDE_PROJECT_DIR\" && out=$(./mvnw -B -q test-compile 2>&1) || { printf '%s\\n' \"$out\" >&2; exit 2; }",
+            "timeout": 180,
+            "statusMessage": "Java wird kompiliert"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; s=target/java-hook.stamp; [ -e \"$s\" ] && [ -z \"$(find */src \\( -name '*.java' -o -type d \\) -newer \"$s\" -print -quit)\" ] && exit 0; mkdir -p target && touch \"$s\"; out=$(./mvnw -B -q test-compile 2>&1) || { printf '%s\\n' \"$out\" >&2; exit 2; }",
+            "timeout": 180,
+            "statusMessage": "Prüft auf geänderte Java-Dateien"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": ["Bash(git push *)", "PowerShell(git push *)"]
+  }
+}

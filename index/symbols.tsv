@@ -1,0 +1,308 @@
+location	kind	module	type	member	signature	doc	tested
+billing/src/main/java/de/exercise/billing/Contract.java:10	record	billing	Contract		public record Contract(String number, Tenant tenant, Tariff tariff, LocalDate start, LocalDate end)	Vertrag eines Mandanten.	
+billing/src/main/java/de/exercise/billing/Contract.java:10	component	billing	Contract	number	String number		
+billing/src/main/java/de/exercise/billing/Contract.java:10	component	billing	Contract	tenant	Tenant tenant		
+billing/src/main/java/de/exercise/billing/Contract.java:10	component	billing	Contract	tariff	Tariff tariff		
+billing/src/main/java/de/exercise/billing/Contract.java:10	component	billing	Contract	start	LocalDate start		
+billing/src/main/java/de/exercise/billing/Contract.java:10	component	billing	Contract	end	LocalDate end		
+billing/src/main/java/de/exercise/billing/Contract.java:12	ctor	billing	Contract	Contract	public Contract		
+billing/src/main/java/de/exercise/billing/Contract.java:22	method	billing	Contract	openEnded	public static Contract openEnded(String number, Tenant tenant, Tariff tariff, LocalDate start)		
+billing/src/main/java/de/exercise/billing/Contract.java:26	method	billing	Contract	isOpenEnded	public boolean isOpenEnded()		
+billing/src/main/java/de/exercise/billing/Contract.java:30	method	billing	Contract	runsIn	public boolean runsIn(YearMonth month)		
+billing/src/main/java/de/exercise/billing/Contract.java:36	method	billing	Contract	withTariff	public Contract withTariff(Tariff newTariff)		
+billing/src/main/java/de/exercise/billing/Contract.java:40	method	billing	Contract	endedOn	public Contract endedOn(LocalDate newEnd)		
+billing/src/main/java/de/exercise/billing/ContractService.java:13	class	billing	ContractService		public class ContractService		
+billing/src/main/java/de/exercise/billing/ContractService.java:15	field	billing	ContractService	LOG	private static final CoreLog LOG = CoreLog.forClass(ContractService.class)		
+billing/src/main/java/de/exercise/billing/ContractService.java:17	field	billing	ContractService	contracts	private final Storage<Contract> contracts		
+billing/src/main/java/de/exercise/billing/ContractService.java:18	field	billing	ContractService	invoices	private final Storage<Invoice> invoices		
+billing/src/main/java/de/exercise/billing/ContractService.java:19	field	billing	ContractService	calculator	private final InvoiceCalculator calculator		
+billing/src/main/java/de/exercise/billing/ContractService.java:20	field	billing	ContractService	paymentReminder	private final PaymentReminder paymentReminder		
+billing/src/main/java/de/exercise/billing/ContractService.java:21	field	billing	ContractService	installmentPlan	private final InstallmentPlan installmentPlan = new InstallmentPlan()		
+billing/src/main/java/de/exercise/billing/ContractService.java:23	ctor	billing	ContractService	ContractService	public ContractService(Storage<Contract> contracts, Storage<Invoice> invoices, InvoiceCalculator calculator, PaymentReminder paymentReminder)		
+billing/src/main/java/de/exercise/billing/ContractService.java:31	method	billing	ContractService	create	public void create(Contract contract)		
+billing/src/main/java/de/exercise/billing/ContractService.java:40	method	billing	ContractService	contract	public Contract contract(String number)		
+billing/src/main/java/de/exercise/billing/ContractService.java:45	method	billing	ContractService	changeTariff	public void changeTariff(String number, Tariff newTariff)		
+billing/src/main/java/de/exercise/billing/ContractService.java:51	method	billing	ContractService	bill	public Invoice bill(String number, YearMonth month)		
+billing/src/main/java/de/exercise/billing/ContractService.java:64	method	billing	ContractService	monthlyRun	public List<Invoice> monthlyRun(YearMonth month)		
+billing/src/main/java/de/exercise/billing/ContractService.java:75	method	billing	ContractService	invoicesFor	public List<Invoice> invoicesFor(String number)		
+billing/src/main/java/de/exercise/billing/ContractService.java:81	method	billing	ContractService	checkReminder	public Optional<ReminderNotice> checkReminder(String number, YearMonth month, LocalDate today, boolean paid)		
+billing/src/main/java/de/exercise/billing/ContractService.java:90	method	billing	ContractService	reminderRun	public List<ReminderNotice> reminderRun(OpenItems items, LocalDate today)		
+billing/src/main/java/de/exercise/billing/ContractService.java:99	method	billing	ContractService	installmentPlan	public List<Money> installmentPlan(String number, YearMonth month, int count)		
+billing/src/main/java/de/exercise/billing/ContractService.java:106	method	billing	ContractService	sum	static Money sum(List<Invoice> list)		
+billing/src/main/java/de/exercise/billing/InstallmentPlan.java:10	class	billing	InstallmentPlan		public class InstallmentPlan		
+billing/src/main/java/de/exercise/billing/InstallmentPlan.java:12	field	billing	InstallmentPlan	MAX_INSTALLMENTS	static final int MAX_INSTALLMENTS = 12		
+billing/src/main/java/de/exercise/billing/InstallmentPlan.java:14	method	billing	InstallmentPlan	installments	public List<Money> installments(Money total, int count)		
+billing/src/main/java/de/exercise/billing/Invoice.java:8	record	billing	Invoice		public record Invoice( Contract contract, YearMonth month, Money net, Money tax, Money discount, Money gross, LocalDate due)		
+billing/src/main/java/de/exercise/billing/Invoice.java:9	component	billing	Invoice	contract	Contract contract		
+billing/src/main/java/de/exercise/billing/Invoice.java:10	component	billing	Invoice	month	YearMonth month		
+billing/src/main/java/de/exercise/billing/Invoice.java:11	component	billing	Invoice	net	Money net		
+billing/src/main/java/de/exercise/billing/Invoice.java:12	component	billing	Invoice	tax	Money tax		
+billing/src/main/java/de/exercise/billing/Invoice.java:13	component	billing	Invoice	discount	Money discount		
+billing/src/main/java/de/exercise/billing/Invoice.java:14	component	billing	Invoice	gross	Money gross		
+billing/src/main/java/de/exercise/billing/Invoice.java:15	component	billing	Invoice	due	LocalDate due		
+billing/src/main/java/de/exercise/billing/Invoice.java:17	ctor	billing	Invoice	Invoice	public Invoice		
+billing/src/main/java/de/exercise/billing/Invoice.java:27	method	billing	Invoice	id	public String id()		
+billing/src/main/java/de/exercise/billing/Invoice.java:31	method	billing	Invoice	asText	public String asText()		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:11	class	billing	InvoiceCalculator		public class InvoiceCalculator		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:13	field	billing	InvoiceCalculator	DUE_DAY	static final int DUE_DAY = 15		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:15	field	billing	InvoiceCalculator	taxRatePercent	private final BigDecimal taxRatePercent		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:17	ctor	billing	InvoiceCalculator	InvoiceCalculator	public InvoiceCalculator(Configuration configuration)		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:21	method	billing	InvoiceCalculator	calculate	public Invoice calculate(Contract contract, YearMonth month)		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:36	method	billing	InvoiceCalculator	checkTerm	private static void checkTerm(Contract contract, YearMonth month)		
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:47	method	billing	InvoiceCalculator	dueDate	private static LocalDate dueDate(YearMonth month)		
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:11	class	billing	InvoiceExport		public class InvoiceExport	Rechnungen als CSV für die Buchhaltung, Trennzeichen Semikolon, Beträge mit Dezimalkomma.	
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:13	field	billing	InvoiceExport	HEADER	static final String HEADER = "rechnung;vertrag;mandant;monat;netto;steuer;rabatt;brutto;faellig"		
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:15	field	billing	InvoiceExport	DATE	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy")		
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:17	method	billing	InvoiceExport	asCsv	public String asCsv(List<Invoice> invoices)		
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:26	method	billing	InvoiceExport	line	String line(Invoice invoice)		
+billing/src/main/java/de/exercise/billing/InvoiceExport.java:39	method	billing	InvoiceExport	decimal	static String decimal(Money amount)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:15	class	billing	OpenItems		public class OpenItems	Zahlungseingänge je Rechnung und der daraus offene Betrag.	
+billing/src/main/java/de/exercise/billing/OpenItems.java:17	field	billing	OpenItems	invoices	private final Storage<Invoice> invoices		
+billing/src/main/java/de/exercise/billing/OpenItems.java:18	field	billing	OpenItems	paidAmount	private final Map<String, Money> paidAmount = new HashMap<>()		
+billing/src/main/java/de/exercise/billing/OpenItems.java:20	ctor	billing	OpenItems	OpenItems	public OpenItems(Storage<Invoice> invoices)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:24	method	billing	OpenItems	book	public void book(String invoiceId, Money payment)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:34	method	billing	OpenItems	paidAmount	public Money paidAmount(Invoice invoice)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:38	method	billing	OpenItems	open	public Money open(Invoice invoice)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:42	method	billing	OpenItems	isPaid	public boolean isPaid(Invoice invoice)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:46	method	billing	OpenItems	overdue	public List<Invoice> overdue(LocalDate cutoffDate)		
+billing/src/main/java/de/exercise/billing/OpenItems.java:54	method	billing	OpenItems	sumOpen	public Money sumOpen()		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:12	class	billing	PaymentReminder		public class PaymentReminder		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:14	field	billing	PaymentReminder	HIGHEST_LEVEL	static final int HIGHEST_LEVEL = 3		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:16	field	billing	PaymentReminder	reminderFee	private final Money reminderFee		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:17	field	billing	PaymentReminder	reminderPeriodDays	private final int reminderPeriodDays		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:19	ctor	billing	PaymentReminder	PaymentReminder	public PaymentReminder(Configuration configuration)		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:24	method	billing	PaymentReminder	check	public Optional<ReminderNotice> check(Invoice invoice, LocalDate today, boolean paid)		
+billing/src/main/java/de/exercise/billing/PaymentReminder.java:39	method	billing	PaymentReminder	level	private int level(LocalDate deadline, LocalDate today)		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:6	record	billing	ReminderNotice		public record ReminderNotice(Invoice invoice, int level, Money fee, LocalDate date)		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:6	component	billing	ReminderNotice	invoice	Invoice invoice		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:6	component	billing	ReminderNotice	level	int level		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:6	component	billing	ReminderNotice	fee	Money fee		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:6	component	billing	ReminderNotice	date	LocalDate date		
+billing/src/main/java/de/exercise/billing/ReminderNotice.java:8	method	billing	ReminderNotice	amountDue	public Money amountDue()		
+billing/src/main/java/de/exercise/billing/Tariff.java:7	record	billing	Tariff		public record Tariff(String name, Money monthlyFee, BigDecimal discountPercent)		
+billing/src/main/java/de/exercise/billing/Tariff.java:7	component	billing	Tariff	name	String name		
+billing/src/main/java/de/exercise/billing/Tariff.java:7	component	billing	Tariff	monthlyFee	Money monthlyFee		
+billing/src/main/java/de/exercise/billing/Tariff.java:7	component	billing	Tariff	discountPercent	BigDecimal discountPercent		
+billing/src/main/java/de/exercise/billing/Tariff.java:9	field	billing	Tariff	HUNDRED	private static final BigDecimal HUNDRED = BigDecimal.valueOf(100)		
+billing/src/main/java/de/exercise/billing/Tariff.java:11	ctor	billing	Tariff	Tariff	public Tariff		
+billing/src/main/java/de/exercise/billing/Tariff.java:23	method	billing	Tariff	withoutDiscount	public static Tariff withoutDiscount(String name, Money monthlyFee)		
+billing/src/main/java/de/exercise/billing/Tariff.java:27	method	billing	Tariff	hasDiscount	public boolean hasDiscount()		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:15	class	billing	TariffCatalog		public class TariffCatalog	Tarife je Mandant.	
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:17	field	billing	TariffCatalog	tariffsPerTenant	private final Map<String, Map<String, Tariff>> tariffsPerTenant = new HashMap<>()		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:19	method	billing	TariffCatalog	register	public void register(Tenant tenant, Tariff tariff)		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:25	method	billing	TariffCatalog	tariff	public Optional<Tariff> tariff(Tenant tenant, String name)		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:29	method	billing	TariffCatalog	tariffs	public List<Tariff> tariffs(Tenant tenant)		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:35	method	billing	TariffCatalog	cheapest	public Tariff cheapest(Tenant tenant)		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:41	method	billing	TariffCatalog	newContract	public Contract newContract(String number, Tenant tenant, String tariffName, LocalDate start)		
+billing/src/main/java/de/exercise/billing/TariffCatalog.java:48	method	billing	TariffCatalog	tariffsOf	private Map<String, Tariff> tariffsOf(Tenant tenant)		
+billing/src/main/java/de/exercise/billing/Tenant.java:5	record	billing	Tenant		public record Tenant(String identifier, String name)		
+billing/src/main/java/de/exercise/billing/Tenant.java:5	component	billing	Tenant	identifier	String identifier		
+billing/src/main/java/de/exercise/billing/Tenant.java:5	component	billing	Tenant	name	String name		
+billing/src/main/java/de/exercise/billing/Tenant.java:7	ctor	billing	Tenant	Tenant	public Tenant		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:23	class	billing	ContractServiceTest		class ContractServiceTest		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:25	field	billing	ContractServiceTest	SEPTEMBER	private static final YearMonth SEPTEMBER = YearMonth.of(2026, 9)		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:27	field	billing	ContractServiceTest	log	private final ByteArrayOutputStream log = new ByteArrayOutputStream()		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:28	field	billing	ContractServiceTest	stderrBefore	private PrintStream stderrBefore		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:29	field	billing	ContractServiceTest	service	private ContractService service		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:32	method	billing	ContractServiceTest	setUp	void setUp()		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:43	method	billing	ContractServiceTest	cleanUp	void cleanUp()		
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:48	test	billing	ContractServiceTest	contractCanBeCreatedOnlyOnce	void contractCanBeCreatedOnlyOnce()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:53	test	billing	ContractServiceTest	unknownContractIsReported	void unknownContractIsReported()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:58	test	billing	ContractServiceTest	secondBillingReturnsSavedInvoice	void secondBillingReturnsSavedInvoice()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:67	test	billing	ContractServiceTest	monthlyRunBillsOnlyActiveContracts	void monthlyRunBillsOnlyActiveContracts()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:77	test	billing	ContractServiceTest	tariffChangeAffectsNextInvoice	void tariffChangeAffectsNextInvoice()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:88	test	billing	ContractServiceTest	noticeForUnpaidInvoice	void noticeForUnpaidInvoice()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:96	test	billing	ContractServiceTest	reminderRunOnlyCoversUnpaidOverdueInvoices	void reminderRunOnlyCoversUnpaidOverdueInvoices()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:114	test	billing	ContractServiceTest	installmentPlanForInvoiceAmount	void installmentPlanForInvoiceAmount()		ContractService
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java:121	test	billing	ContractServiceTest	logContainsNoTenantNames	void logContainsNoTenantNames()		ContractService
+billing/src/test/java/de/exercise/billing/ContractTest.java:13	class	billing	ContractTest		class ContractTest		
+billing/src/test/java/de/exercise/billing/ContractTest.java:16	test	billing	ContractTest	runsFromStartMonthToEndMonth	void runsFromStartMonthToEndMonth()		Contract
+billing/src/test/java/de/exercise/billing/ContractTest.java:27	test	billing	ContractTest	openEndedContractKeepsRunning	void openEndedContractKeepsRunning()		Contract
+billing/src/test/java/de/exercise/billing/ContractTest.java:35	test	billing	ContractTest	endBeforeStartIsInvalid	void endBeforeStartIsInvalid()		Contract
+billing/src/test/java/de/exercise/billing/ContractTest.java:41	test	billing	ContractTest	discountOverHundredPercentIsInvalid	void discountOverHundredPercentIsInvalid()		Contract
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java:10	class	billing	InstallmentPlanTest		class InstallmentPlanTest		
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java:12	field	billing	InstallmentPlanTest	installmentPlan	private final InstallmentPlan installmentPlan = new InstallmentPlan()		
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java:15	test	billing	InstallmentPlanTest	hundredEuroInFourInstallments	void hundredEuroInFourInstallments()		InstallmentPlan
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java:23	test	billing	InstallmentPlanTest	allInstallmentsAreEqual	void allInstallmentsAreEqual()		InstallmentPlan
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java:34	test	billing	InstallmentPlanTest	installmentCountMustBeBetweenOneAndTwelve	void installmentCountMustBeBetweenOneAndTwelve()		InstallmentPlan
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:14	class	billing	InvoiceCalculatorTest		class InvoiceCalculatorTest		
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:16	field	billing	InvoiceCalculatorTest	SEPTEMBER	private static final YearMonth SEPTEMBER = YearMonth.of(2026, 9)		
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:18	field	billing	InvoiceCalculatorTest	calculator	private final InvoiceCalculator calculator = new InvoiceCalculator(Configuration.standard())		
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:21	test	billing	InvoiceCalculatorTest	basicTariffWithoutDiscount	void basicTariffWithoutDiscount()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:32	test	billing	InvoiceCalculatorTest	comfortTariffWithFifteenPercentDiscount	void comfortTariffWithFifteenPercentDiscount()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:43	test	billing	InvoiceCalculatorTest	premiumTariffWithFivePercentDiscount	void premiumTariffWithFivePercentDiscount()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:55	test	billing	InvoiceCalculatorTest	dueOnFifteenthOfBillingMonth	void dueOnFifteenthOfBillingMonth()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:62	test	billing	InvoiceCalculatorTest	taxRateComesFromConfiguration	void taxRateComesFromConfiguration()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:74	test	billing	InvoiceCalculatorTest	monthBeforeContractStartIsInvalid	void monthBeforeContractStartIsInvalid()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:81	test	billing	InvoiceCalculatorTest	monthAfterContractEndIsInvalid	void monthAfterContractEndIsInvalid()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java:88	test	billing	InvoiceCalculatorTest	lastContractMonthIsBilled	void lastContractMonthIsBilled()		InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:11	class	billing	InvoiceExportTest		class InvoiceExportTest		
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:13	field	billing	InvoiceExportTest	calculator	private final InvoiceCalculator calculator = new InvoiceCalculator(Configuration.standard())		
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:14	field	billing	InvoiceExportTest	export	private final InvoiceExport export = new InvoiceExport()		
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:17	test	billing	InvoiceExportTest	oneLinePerInvoiceWithHeader	void oneLinePerInvoiceWithHeader()		InvoiceExport
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:27	test	billing	InvoiceExportTest	emptyListGivesOnlyHeader	void emptyListGivesOnlyHeader()		InvoiceExport
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:32	test	billing	InvoiceExportTest	exportContainsNoTenantNames	void exportContainsNoTenantNames()		InvoiceExport
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java:41	test	billing	InvoiceExportTest	decimalWithCommaAndSign	void decimalWithCommaAndSign()		InvoiceExport
+billing/src/test/java/de/exercise/billing/InvoiceTest.java:10	class	billing	InvoiceTest		class InvoiceTest		
+billing/src/test/java/de/exercise/billing/InvoiceTest.java:12	field	billing	InvoiceTest	invoice	private final Invoice invoice = new Invoice( TestData.basicContract(), YearMonth.of(2026, 9), Money.euro("20,00"), Money.euro("3,80"), Money.ZERO, Money.euro("23,80"), LocalDate.of(2026, 9, 15))		
+billing/src/test/java/de/exercise/billing/InvoiceTest.java:22	test	billing	InvoiceTest	asTextNamesMonthContractAndAmount	void asTextNamesMonthContractAndAmount()		Invoice
+billing/src/test/java/de/exercise/billing/InvoiceTest.java:27	test	billing	InvoiceTest	idConsistsOfContractAndMonth	void idConsistsOfContractAndMonth()		Invoice
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:19	class	billing	OpenItemsTest		class OpenItemsTest		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:21	field	billing	OpenItemsTest	invoices	private final Storage<Invoice> invoices = new InMemoryStorage<>()		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:22	field	billing	OpenItemsTest	items	private final OpenItems items = new OpenItems(invoices)		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:23	field	billing	OpenItemsTest	august	private Invoice august		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:24	field	billing	OpenItemsTest	september	private Invoice september		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:27	method	billing	OpenItemsTest	createInvoices	void createInvoices()		
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:36	test	billing	OpenItemsTest	withoutPaymentFullAmountIsOpen	void withoutPaymentFullAmountIsOpen()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:42	test	billing	OpenItemsTest	partialPaymentsAreSummed	void partialPaymentsAreSummed()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:51	test	billing	OpenItemsTest	overpaymentCountsAsPaid	void overpaymentCountsAsPaid()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:59	test	billing	OpenItemsTest	paymentOnUnknownInvoiceIsRejected	void paymentOnUnknownInvoiceIsRejected()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:64	test	billing	OpenItemsTest	paymentMustBePositive	void paymentMustBePositive()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:70	test	billing	OpenItemsTest	overdueAreOnlyUnpaidInvoicesBeforeCutoff	void overdueAreOnlyUnpaidInvoicesBeforeCutoff()		OpenItems
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java:80	test	billing	OpenItemsTest	sumOpenAcrossAllInvoices	void sumOpenAcrossAllInvoices()		OpenItems
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:12	class	billing	PaymentReminderTest		class PaymentReminderTest		
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:14	field	billing	PaymentReminderTest	configuration	private final Configuration configuration = Configuration.standard()		
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:15	field	billing	PaymentReminderTest	paymentReminder	private final PaymentReminder paymentReminder = new PaymentReminder(configuration)		
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:16	field	billing	PaymentReminderTest	invoice	private final Invoice invoice = new InvoiceCalculator(configuration) .calculate(TestData.basicContract(), YearMonth.of(2026, 9))		
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:20	test	billing	PaymentReminderTest	noNoticeWithinDeadline	void noNoticeWithinDeadline()		PaymentReminder
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:25	test	billing	PaymentReminderTest	firstNoticeOnDayAfterDeadline	void firstNoticeOnDayAfterDeadline()		PaymentReminder
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:35	test	billing	PaymentReminderTest	paidInvoiceGetsNoReminder	void paidInvoiceGetsNoReminder()		PaymentReminder
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:40	test	billing	PaymentReminderTest	secondLevelAfterAnotherDeadline	void secondLevelAfterAnotherDeadline()		PaymentReminder
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java:48	test	billing	PaymentReminderTest	atMostThirdLevel	void atMostThirdLevel()		PaymentReminder
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:14	class	billing	TariffCatalogTest		class TariffCatalogTest		
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:16	field	billing	TariffCatalogTest	catalog	private final TariffCatalog catalog = new TariffCatalog()		
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:19	method	billing	TariffCatalogTest	fill	void fill()		
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:27	test	billing	TariffCatalogTest	tariffsAreSortedByMonthlyFee	void tariffsAreSortedByMonthlyFee()		TariffCatalog
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:32	test	billing	TariffCatalogTest	sameTariffNameDiffersPerTenant	void sameTariffNameDiffersPerTenant()		TariffCatalog
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:38	test	billing	TariffCatalogTest	cheapestTariffOfTenant	void cheapestTariffOfTenant()		TariffCatalog
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:43	test	billing	TariffCatalogTest	tenantWithoutTariffsHasNoCheapest	void tenantWithoutTariffsHasNoCheapest()		TariffCatalog
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java:51	test	billing	TariffCatalogTest	newContractOnlyWithKnownTariff	void newContractOnlyWithKnownTariff()		TariffCatalog
+billing/src/test/java/de/exercise/billing/TestData.java:7	class	billing	TestData		final class TestData		
+billing/src/test/java/de/exercise/billing/TestData.java:9	field	billing	TestData	NORDTAL	static final Tenant NORDTAL = new Tenant("M-01", "Nordtal Versorgung eG")		
+billing/src/test/java/de/exercise/billing/TestData.java:10	field	billing	TestData	SUEDHANG	static final Tenant SUEDHANG = new Tenant("M-02", "Wohnbau Südhang GmbH")		
+billing/src/test/java/de/exercise/billing/TestData.java:12	field	billing	TestData	BASIC	static final Tariff BASIC = Tariff.withoutDiscount("Basis", Money.euro("20,00"))		
+billing/src/test/java/de/exercise/billing/TestData.java:13	field	billing	TestData	COMFORT	static final Tariff COMFORT = new Tariff("Komfort", Money.euro("39,90"), new BigDecimal("15"))		
+billing/src/test/java/de/exercise/billing/TestData.java:14	field	billing	TestData	PREMIUM	static final Tariff PREMIUM = new Tariff("Premium", Money.euro("59,90"), new BigDecimal("5"))		
+billing/src/test/java/de/exercise/billing/TestData.java:16	ctor	billing	TestData	TestData	private TestData()		
+billing/src/test/java/de/exercise/billing/TestData.java:19	method	billing	TestData	contract	static Contract contract(String number, Tariff tariff, LocalDate start)		
+billing/src/test/java/de/exercise/billing/TestData.java:23	method	billing	TestData	basicContract	static Contract basicContract()		
+billing/src/test/java/de/exercise/billing/TestData.java:27	method	billing	TestData	comfortContract	static Contract comfortContract()		
+core/src/main/java/de/exercise/core/Configuration.java:12	class	core	Configuration		public final class Configuration	Zentrale Einstellungen aus billing.properties im Klassenpfad.	
+core/src/main/java/de/exercise/core/Configuration.java:14	field	core	Configuration	FILE	static final String FILE = "billing.properties"		
+core/src/main/java/de/exercise/core/Configuration.java:16	field	core	Configuration	values	private final Properties values		
+core/src/main/java/de/exercise/core/Configuration.java:18	ctor	core	Configuration	Configuration	private Configuration(Properties values)		
+core/src/main/java/de/exercise/core/Configuration.java:22	method	core	Configuration	standard	public static Configuration standard()		
+core/src/main/java/de/exercise/core/Configuration.java:35	method	core	Configuration	from	public static Configuration from(Properties values)		
+core/src/main/java/de/exercise/core/Configuration.java:41	method	core	Configuration	taxRatePercent	public BigDecimal taxRatePercent()		
+core/src/main/java/de/exercise/core/Configuration.java:45	method	core	Configuration	reminderFee	public Money reminderFee()		
+core/src/main/java/de/exercise/core/Configuration.java:49	method	core	Configuration	reminderPeriodDays	public int reminderPeriodDays()		
+core/src/main/java/de/exercise/core/Configuration.java:53	method	core	Configuration	requiredValue	private String requiredValue(String key)		
+core/src/main/java/de/exercise/core/CoreLog.java:10	class	core	CoreLog		public final class CoreLog	Einheitliches Logging für alle Module.	
+core/src/main/java/de/exercise/core/CoreLog.java:12	field	core	CoreLog	TIMESTAMP	private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS")		
+core/src/main/java/de/exercise/core/CoreLog.java:14	field	core	CoreLog	source	private final String source		
+core/src/main/java/de/exercise/core/CoreLog.java:16	ctor	core	CoreLog	CoreLog	private CoreLog(String source)		
+core/src/main/java/de/exercise/core/CoreLog.java:20	method	core	CoreLog	forClass	public static CoreLog forClass(Class<?> clazz)		
+core/src/main/java/de/exercise/core/CoreLog.java:24	method	core	CoreLog	info	public void info(String template, Object... values)		
+core/src/main/java/de/exercise/core/CoreLog.java:28	method	core	CoreLog	warn	public void warn(String template, Object... values)		
+core/src/main/java/de/exercise/core/CoreLog.java:32	method	core	CoreLog	error	public void error(String template, Object... values)		
+core/src/main/java/de/exercise/core/CoreLog.java:36	method	core	CoreLog	fill	static String fill(String template, Object... values)		
+core/src/main/java/de/exercise/core/CoreLog.java:52	method	core	CoreLog	write	private void write(String level, String template, Object... values)		
+core/src/main/java/de/exercise/core/InMemoryStorage.java:12	class	core	InMemoryStorage		public class InMemoryStorage<T> implements Storage<T>	Ablage im Arbeitsspeicher, behält die Reihenfolge des ersten Speicherns.	
+core/src/main/java/de/exercise/core/InMemoryStorage.java:14	field	core	InMemoryStorage	entries	private final Map<String, T> entries = new LinkedHashMap<>()		
+core/src/main/java/de/exercise/core/InMemoryStorage.java:17	method	core	InMemoryStorage	save	public synchronized void save(String id, T object)		
+core/src/main/java/de/exercise/core/InMemoryStorage.java:24	method	core	InMemoryStorage	load	public synchronized Optional<T> load(String id)		
+core/src/main/java/de/exercise/core/InMemoryStorage.java:29	method	core	InMemoryStorage	all	public synchronized List<T> all()		
+core/src/main/java/de/exercise/core/Money.java:9	class	core	Money		public final class Money implements Comparable<Money>	Geldbetrag in Euro, intern in Cent gespeichert.	
+core/src/main/java/de/exercise/core/Money.java:11	field	core	Money	ZERO	public static final Money ZERO = new Money(0)		
+core/src/main/java/de/exercise/core/Money.java:13	field	core	Money	HUNDRED	private static final BigDecimal HUNDRED = BigDecimal.valueOf(100)		
+core/src/main/java/de/exercise/core/Money.java:15	field	core	Money	cents	private final long cents		
+core/src/main/java/de/exercise/core/Money.java:17	ctor	core	Money	Money	private Money(long cents)		
+core/src/main/java/de/exercise/core/Money.java:21	method	core	Money	cents	public static Money cents(long cents)		
+core/src/main/java/de/exercise/core/Money.java:28	method	core	Money	euro	public static Money euro(String text)	Liest einen Eurobetrag wie "12,34", "12.34" oder "-5".	
+core/src/main/java/de/exercise/core/Money.java:46	method	core	Money	plus	public Money plus(Money other)		
+core/src/main/java/de/exercise/core/Money.java:50	method	core	Money	minus	public Money minus(Money other)		
+core/src/main/java/de/exercise/core/Money.java:54	method	core	Money	times	public Money times(BigDecimal factor, Rounding rounding)		
+core/src/main/java/de/exercise/core/Money.java:59	method	core	Money	percent	public Money percent(BigDecimal percent, Rounding rounding)		
+core/src/main/java/de/exercise/core/Money.java:64	method	core	Money	dividedBy	public Money dividedBy(int divisor, Rounding rounding)		
+core/src/main/java/de/exercise/core/Money.java:72	method	core	Money	isNegative	public boolean isNegative()		
+core/src/main/java/de/exercise/core/Money.java:76	method	core	Money	inCents	public long inCents()		
+core/src/main/java/de/exercise/core/Money.java:81	method	core	Money	compareTo	public int compareTo(Money other)		
+core/src/main/java/de/exercise/core/Money.java:86	method	core	Money	equals	public boolean equals(Object o)		
+core/src/main/java/de/exercise/core/Money.java:91	method	core	Money	hashCode	public int hashCode()		
+core/src/main/java/de/exercise/core/Money.java:96	method	core	Money	toString	public String toString()		
+core/src/main/java/de/exercise/core/Rounding.java:5	enum	core	Rounding		public enum Rounding		
+core/src/main/java/de/exercise/core/Rounding.java:7	const	core	Rounding	HALF_UP	HALF_UP		
+core/src/main/java/de/exercise/core/Rounding.java:8	const	core	Rounding	DOWN	DOWN		
+core/src/main/java/de/exercise/core/Rounding.java:10	field	core	Rounding	mode	private final RoundingMode mode		
+core/src/main/java/de/exercise/core/Rounding.java:12	ctor	core	Rounding	Rounding	Rounding(RoundingMode mode)		
+core/src/main/java/de/exercise/core/Rounding.java:16	method	core	Rounding	mode	RoundingMode mode()		
+core/src/main/java/de/exercise/core/Storage.java:6	interface	core	Storage		public interface Storage<T>		
+core/src/main/java/de/exercise/core/Storage.java:8	method	core	Storage	save	void save(String id, T object)		
+core/src/main/java/de/exercise/core/Storage.java:10	method	core	Storage	load	Optional<T> load(String id)		
+core/src/main/java/de/exercise/core/Storage.java:12	method	core	Storage	all	List<T> all()		
+core/src/test/java/de/exercise/core/ConfigurationTest.java:10	class	core	ConfigurationTest		class ConfigurationTest		
+core/src/test/java/de/exercise/core/ConfigurationTest.java:13	test	core	ConfigurationTest	standardReadsFileFromClasspath	void standardReadsFileFromClasspath()		Configuration
+core/src/test/java/de/exercise/core/ConfigurationTest.java:21	test	core	ConfigurationTest	missingKeyGivesClearMessage	void missingKeyGivesClearMessage()		Configuration
+core/src/test/java/de/exercise/core/ConfigurationTest.java:31	test	core	ConfigurationTest	changesToSourceValuesDoNotCarryOver	void changesToSourceValuesDoNotCarryOver()		Configuration
+core/src/test/java/de/exercise/core/CoreLogTest.java:7	class	core	CoreLogTest		class CoreLogTest		
+core/src/test/java/de/exercise/core/CoreLogTest.java:10	test	core	CoreLogTest	placeholdersAreFilledInOrder	void placeholdersAreFilledInOrder()		CoreLog
+core/src/test/java/de/exercise/core/CoreLogTest.java:16	test	core	CoreLogTest	extraPlaceholdersRemain	void extraPlaceholdersRemain()		CoreLog
+core/src/test/java/de/exercise/core/CoreLogTest.java:21	test	core	CoreLogTest	extraValuesAreIgnored	void extraValuesAreIgnored()		CoreLog
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:11	class	core	InMemoryStorageTest		class InMemoryStorageTest		
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:13	field	core	InMemoryStorageTest	storage	private final Storage<String> storage = new InMemoryStorage<>()		
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:16	test	core	InMemoryStorageTest	savedObjectCanBeLoaded	void savedObjectCanBeLoaded()		InMemoryStorage
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:22	test	core	InMemoryStorageTest	unknownIdReturnsEmptyOptional	void unknownIdReturnsEmptyOptional()		InMemoryStorage
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:27	test	core	InMemoryStorageTest	savingAgainReplacesAndKeepsOrder	void savingAgainReplacesAndKeepsOrder()		InMemoryStorage
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java:35	test	core	InMemoryStorageTest	nullIsRejected	void nullIsRejected()		InMemoryStorage
+core/src/test/java/de/exercise/core/MoneyTest.java:17	class	core	MoneyTest		class MoneyTest		
+core/src/test/java/de/exercise/core/MoneyTest.java:27	test	core	MoneyTest	euroReadsCommaAndDot	void euroReadsCommaAndDot(String text, long expectedCents)		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:32	test	core	MoneyTest	euroRejectsThreeDecimals	void euroRejectsThreeDecimals()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:37	test	core	MoneyTest	euroRejectsTextWithoutNumber	void euroRejectsTextWithoutNumber()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:42	test	core	MoneyTest	zeroCentsReturnsConstant	void zeroCentsReturnsConstant()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:47	test	core	MoneyTest	plusAndMinusCalculateInCents	void plusAndMinusCalculateInCents()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:55	test	core	MoneyTest	timesRoundsHalfUp	void timesRoundsHalfUp()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:62	test	core	MoneyTest	percentOfFortyNineNinety	void percentOfFortyNineNinety()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:70	test	core	MoneyTest	percentWithHalfCentRoundsUp	void percentWithHalfCentRoundsUp()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:77	test	core	MoneyTest	dividedByFourIsExact	void dividedByFourIsExact()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:82	test	core	MoneyTest	dividedWithRemainderRoundsAsGiven	void dividedWithRemainderRoundsAsGiven()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:89	test	core	MoneyTest	divisionByZeroIsInvalid	void divisionByZeroIsInvalid()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:94	test	core	MoneyTest	negativeAmountsAreDetected	void negativeAmountsAreDetected()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:100	test	core	MoneyTest	textWithTwoDecimalsAndCurrency	void textWithTwoDecimalsAndCurrency()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:107	test	core	MoneyTest	equalCentsAreEqualAmounts	void equalCentsAreEqualAmounts()		Money
+core/src/test/java/de/exercise/core/MoneyTest.java:113	test	core	MoneyTest	sortedByValue	void sortedByValue()		Money
+legacy/src/main/java/de/exercise/legacy/Payment.java:12	class	legacy	Payment		public class Payment implements Serializable	Eine Zahlung aus der Zahlungsdatei.	
+legacy/src/main/java/de/exercise/legacy/Payment.java:14	field	legacy	Payment	serialVersionUID	private static final long serialVersionUID = 1L		
+legacy/src/main/java/de/exercise/legacy/Payment.java:16	field	legacy	Payment	contractNo	public String contractNo		
+legacy/src/main/java/de/exercise/legacy/Payment.java:17	field	legacy	Payment	bookingDate	public Date bookingDate		
+legacy/src/main/java/de/exercise/legacy/Payment.java:18	field	legacy	Payment	amountCents	public long amountCents		
+legacy/src/main/java/de/exercise/legacy/Payment.java:19	field	legacy	Payment	code	public String code		
+legacy/src/main/java/de/exercise/legacy/Payment.java:20	field	legacy	Payment	purpose	public String purpose		
+legacy/src/main/java/de/exercise/legacy/Payment.java:22	ctor	legacy	Payment	Payment	public Payment()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:25	method	legacy	Payment	getContractNo	public String getContractNo()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:29	method	legacy	Payment	setContractNo	public void setContractNo(String contractNo)		
+legacy/src/main/java/de/exercise/legacy/Payment.java:33	method	legacy	Payment	getBookingDate	public Date getBookingDate()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:37	method	legacy	Payment	setBookingDate	public void setBookingDate(Date bookingDate)		
+legacy/src/main/java/de/exercise/legacy/Payment.java:41	method	legacy	Payment	getAmountCents	public long getAmountCents()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:45	method	legacy	Payment	setAmountCents	public void setAmountCents(long amountCents)		
+legacy/src/main/java/de/exercise/legacy/Payment.java:49	method	legacy	Payment	getCode	public String getCode()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:53	method	legacy	Payment	setCode	public void setCode(String code)		
+legacy/src/main/java/de/exercise/legacy/Payment.java:57	method	legacy	Payment	getPurpose	public String getPurpose()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:61	method	legacy	Payment	setPurpose	public void setPurpose(String purpose)		
+legacy/src/main/java/de/exercise/legacy/Payment.java:65	method	legacy	Payment	isCredit	public boolean isCredit()		
+legacy/src/main/java/de/exercise/legacy/Payment.java:69	method	legacy	Payment	toString	public String toString()		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:26	class	legacy	PaymentFileReader		public class PaymentFileReader	Liest die Zahlungsdatei der Bank (feste Satzlaenge, ein Satz je Zeile).	
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:28	field	legacy	PaymentFileReader	RECORD_LENGTH	public static final int RECORD_LENGTH = 58		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:30	field	legacy	PaymentFileReader	badLines	public static int badLines = 0		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:32	field	legacy	PaymentFileReader	charset	private String charset = "ISO-8859-1"		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:34	ctor	legacy	PaymentFileReader	PaymentFileReader	public PaymentFileReader()		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:37	ctor	legacy	PaymentFileReader	PaymentFileReader	public PaymentFileReader(String charset)		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:45	method	legacy	PaymentFileReader	readFile	public Vector readFile(String path)		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:84	method	legacy	PaymentFileReader	readRecord	protected Payment readRecord(String line)		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:102	method	legacy	PaymentFileReader	parseDate	private Date parseDate(String text)		
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java:113	method	legacy	PaymentFileReader	fixSign	public void fixSign(Vector payments)		
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:16	class	legacy	PaymentReport		public class PaymentReport	Summiert die Zahlungen einer Datei je Vertrag und gibt eine Liste aus.	
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:18	method	legacy	PaymentReport	sumPerContract	public Hashtable sumPerContract(Vector payments)		
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:34	method	legacy	PaymentReport	grandTotal	public long grandTotal(Vector payments)		
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:44	method	legacy	PaymentReport	creditNotes	public Vector creditNotes(Vector payments)		
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:55	method	legacy	PaymentReport	formatCents	public static String formatCents(long cents)		
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java:60	method	legacy	PaymentReport	main	public static void main(String[] args)		

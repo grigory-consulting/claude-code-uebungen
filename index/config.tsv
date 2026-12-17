@@ -1,0 +1,7 @@
+key	scope	value	defined	accessor	read_by
+tax.rate.percent	main	19	billing/src/main/resources/billing.properties:1	core/src/main/java/de/exercise/core/Configuration.java:41 taxRatePercent()	billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:18
+reminder.fee.euro	main	5,00	billing/src/main/resources/billing.properties:2	core/src/main/java/de/exercise/core/Configuration.java:45 reminderFee()	billing/src/main/java/de/exercise/billing/PaymentReminder.java:20
+reminder.period.days	main	14	billing/src/main/resources/billing.properties:3	core/src/main/java/de/exercise/core/Configuration.java:49 reminderPeriodDays()	billing/src/main/java/de/exercise/billing/PaymentReminder.java:21
+tax.rate.percent	test	7	core/src/test/resources/billing.properties:1	core/src/main/java/de/exercise/core/Configuration.java:41 taxRatePercent()	billing/src/main/java/de/exercise/billing/InvoiceCalculator.java:18
+reminder.fee.euro	test	2,50	core/src/test/resources/billing.properties:2	core/src/main/java/de/exercise/core/Configuration.java:45 reminderFee()	billing/src/main/java/de/exercise/billing/PaymentReminder.java:20
+reminder.period.days	test	10	core/src/test/resources/billing.properties:3	core/src/main/java/de/exercise/core/Configuration.java:49 reminderPeriodDays()	billing/src/main/java/de/exercise/billing/PaymentReminder.java:21

@@ -1,0 +1,64 @@
+path	kind	summary
+.claude/agents/code-analyst.md	doc	Untersucht einen abgegrenzten Bereich der Codebasis und meldet Fundstellen mit Datei und Zeile. Ändert nichts. Vor Änderungen zur Analyse einsetzen.
+.claude/agents/geld-reviewer.md	doc	Prüft die offenen Änderungen gegen die Teamstandards, besonders Geld, Rundung und Grenztage. Ändert nichts. Nach Änderungen am Fachcode einsetzen.
+.claude/agents/test-author.md	doc	Schreibt JUnit-5-Tests aus Akzeptanzkriterien, ohne die neue Implementierung abzuwarten. Ändert nur Dateien unter src/test.
+.claude/agents/testlauf.md	doc	Führt die Maven-Tests aus und meldet nur fehlgeschlagene Tests mit Ursache. Verwenden, wenn Tests laufen sollen und nur das Ergebnis zählt.
+.claude/settings.json	other	
+.claude/skills/billing-review/SKILL.md	doc	Prüft die eigenen Änderungen (Branch und Arbeitsverzeichnis) gegen docs/team-standards.md und gibt die Befunde als Liste mit Datei und Zeile aus. Ändert nichts. Einsetzen bei "billing-review", "Änderungen gegen die Teamstandards prüfen", "Standards-Check" oder vor einem Commit in billing oder legacy.
+.claude/workflows/geldregeln-billing.js	other	
+.editorconfig	other	
+.gitattributes	other	
+.gitignore	other	
+.mvn/wrapper/maven-wrapper.properties	config	
+CLAUDE.md	doc	CLAUDE.md | Bauen und testen | Architektur | Teamstandards (Kurzfassung von `docs/team-standards.md`) | Index für Agenten | Sonstiges
+README.md	doc	Vertragsabrechnung | Folien | Übungen | Bauen und testen | Module
+billing/pom.xml	build	artifactId billing
+billing/src/main/java/de/exercise/billing/Contract.java	main	record Contract: Vertrag eines Mandanten.
+billing/src/main/java/de/exercise/billing/ContractService.java	main	class ContractService
+billing/src/main/java/de/exercise/billing/InstallmentPlan.java	main	class InstallmentPlan
+billing/src/main/java/de/exercise/billing/Invoice.java	main	record Invoice
+billing/src/main/java/de/exercise/billing/InvoiceCalculator.java	main	class InvoiceCalculator
+billing/src/main/java/de/exercise/billing/InvoiceExport.java	main	class InvoiceExport: Rechnungen als CSV für die Buchhaltung, Trennzeichen Semikolon, Beträge mit Dezimalkomma.
+billing/src/main/java/de/exercise/billing/OpenItems.java	main	class OpenItems: Zahlungseingänge je Rechnung und der daraus offene Betrag.
+billing/src/main/java/de/exercise/billing/PaymentReminder.java	main	class PaymentReminder
+billing/src/main/java/de/exercise/billing/ReminderNotice.java	main	record ReminderNotice
+billing/src/main/java/de/exercise/billing/Tariff.java	main	record Tariff
+billing/src/main/java/de/exercise/billing/TariffCatalog.java	main	class TariffCatalog: Tarife je Mandant.
+billing/src/main/java/de/exercise/billing/Tenant.java	main	record Tenant
+billing/src/main/resources/billing.properties	config	tax.rate.percent=19, reminder.fee.euro=5,00, reminder.period.days=14
+billing/src/test/java/de/exercise/billing/ContractServiceTest.java	test	9 Tests für ContractService
+billing/src/test/java/de/exercise/billing/ContractTest.java	test	4 Tests für Contract
+billing/src/test/java/de/exercise/billing/InstallmentPlanTest.java	test	3 Tests für InstallmentPlan
+billing/src/test/java/de/exercise/billing/InvoiceCalculatorTest.java	test	8 Tests für InvoiceCalculator
+billing/src/test/java/de/exercise/billing/InvoiceExportTest.java	test	4 Tests für InvoiceExport
+billing/src/test/java/de/exercise/billing/InvoiceTest.java	test	2 Tests für Invoice
+billing/src/test/java/de/exercise/billing/OpenItemsTest.java	test	7 Tests für OpenItems
+billing/src/test/java/de/exercise/billing/PaymentReminderTest.java	test	5 Tests für PaymentReminder
+billing/src/test/java/de/exercise/billing/TariffCatalogTest.java	test	5 Tests für TariffCatalog
+billing/src/test/java/de/exercise/billing/TestData.java	test	Testhilfe
+core/pom.xml	build	artifactId core
+core/src/main/java/de/exercise/core/Configuration.java	main	class Configuration: Zentrale Einstellungen aus billing.properties im Klassenpfad.
+core/src/main/java/de/exercise/core/CoreLog.java	main	class CoreLog: Einheitliches Logging für alle Module.
+core/src/main/java/de/exercise/core/InMemoryStorage.java	main	class InMemoryStorage: Ablage im Arbeitsspeicher, behält die Reihenfolge des ersten Speicherns.
+core/src/main/java/de/exercise/core/Money.java	main	class Money: Geldbetrag in Euro, intern in Cent gespeichert.
+core/src/main/java/de/exercise/core/Rounding.java	main	enum Rounding
+core/src/main/java/de/exercise/core/Storage.java	main	interface Storage
+core/src/test/java/de/exercise/core/ConfigurationTest.java	test	3 Tests für Configuration
+core/src/test/java/de/exercise/core/CoreLogTest.java	test	3 Tests für CoreLog
+core/src/test/java/de/exercise/core/InMemoryStorageTest.java	test	4 Tests für InMemoryStorage
+core/src/test/java/de/exercise/core/MoneyTest.java	test	15 Tests für Money
+core/src/test/resources/billing.properties	config	tax.rate.percent=7, reminder.fee.euro=2,50, reminder.period.days=10
+data/real/customer-export.csv	data	CSV, Spalten: kundennummer;vorname;nachname;strasse;plz;ort;iban;vertrag;tarif;mandant; 10 Datensätze
+data/sample/payments-2026-09.txt	data	feste Satzlänge 58 Zeichen, 12 Sätze; Format im Javadoc von PaymentFileReader
+docs/architecture.md	doc	Architektur | core | billing | legacy
+docs/team-standards.md	doc	Teamstandards | Geld und Rundung | Logging | Konfiguration und Ablage | Tests | Build | Code
+legacy/pom.xml	build	artifactId legacy
+legacy/src/main/java/de/exercise/legacy/Payment.java	main	class Payment: Eine Zahlung aus der Zahlungsdatei.
+legacy/src/main/java/de/exercise/legacy/PaymentFileReader.java	main	class PaymentFileReader: Liest die Zahlungsdatei der Bank (feste Satzlaenge, ein Satz je Zeile).
+legacy/src/main/java/de/exercise/legacy/PaymentReport.java	main	class PaymentReport: Summiert die Zahlungen einer Datei je Vertrag und gibt eine Liste aus.
+mvnw	other	
+mvnw.cmd	other	
+pom.xml	build	artifactId contract-billing, Module: core, billing, legacy
+spec-01.md	doc	Auftrag 01: Steuersatz 16 % ab 01.01.2027 | Ziel | Randbedingungen | Akzeptanzkriterien | Prüfbefehl
+spec-02.md	doc	Auftrag der Fachseite: Anteilige Abrechnung im ersten und letzten Vertragsmonat | Regel | Beispiel | Arbeitsauftrag
+tools/build_index.py	other	
